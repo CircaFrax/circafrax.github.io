@@ -4,19 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>CircaFrax — Intelligence architecturée</title>
-  <!-- Open Graph / Twitter pour affichage top sur réseaux -->
-  <meta property="og:title" content="CircaFrax — Intelligence architecturée">
-  <meta property="og:description" content="Outils libres, gratuits, hors ligne, made in France. Sans installateur, sans compte.">
-  <meta property="og:image" content="https://circafrax.github.io/assets/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:url" content="https://circafrax.github.io/moteur.html">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="CircaFrax">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="CircaFrax — Intelligence architecturée">
-  <meta name="twitter:description" content="Outils libres, gratuits, hors ligne, made in France. Sans installateur, sans compte.">
-  <meta name="twitter:image" content="https://circafrax.github.io/assets/og-image.png">
+  
+    <!-- Open Graph / Twitter pour affichage top sur réseaux -->
+<link rel="canonical" href="https://circafrax.com/moteur/">
+<meta property="og:title" content="Moteur — Moteur de confiance pour des sources vérifiées — CircaFrax">
+<meta property="og:description" content="Outils libres, gratuits, hors ligne, made in France. Sans installateur, sans compte.">
+<meta property="og:image" content="https://circafrax.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://circafrax.com/moteur/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CircaFrax">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Moteur — Moteur de confiance pour des sources vérifiées — CircaFrax">
+<meta name="twitter:description" content="Outils libres, gratuits, hors ligne, made in France. Sans installateur, sans compte.">
+<meta name="twitter:image" content="https://circafrax.com/assets/og-image.png">
+  
   
     <style>
     /* ==================== VARIABLES ==================== */
@@ -141,52 +144,39 @@
     }
     .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
     /* ==================== RESPONSIVE MOBILE (correction header) ==================== */
-    @media(max-width:880px){
-      .header-inner{
-        height:auto;
-        flex-direction:column;
-        align-items:flex-start;
-        gap:10px;
-        padding:14px 24px;
-      }
-      .site-nav{
-        gap:12px;
-        width:100%;
-        overflow-x:auto;
-        -webkit-overflow-scrolling:touch;
-        padding-bottom:4px;
-      }
-      .site-nav a{white-space:nowrap;font-size:13px}
-      .hero{padding:48px 0 40px}
-      .hero h1{font-size:38px}
-      .hero-top{flex-direction:column;align-items:flex-start}
-      .footer-grid{grid-template-columns:1fr 1fr}
-    }
-    @media(max-width:560px){
-      .footer-grid{grid-template-columns:1fr}
-      .hero h1{font-size:32px}
-    }
+@media(max-width:880px){
+  .hero-grid{grid-template-columns:1fr}
+  .header-inner{
+    height:auto;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+    padding:14px 24px;
+  }
+  .hero h1{font-size:38px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero-top{flex-direction:column;align-items:flex-start}
+}
   </style>
 </head>
 <body>
   <!-- ==================== HEADER ==================== -->
   <header class="site-header">
     <div class="header-inner">
-      <a class="logo" href="../index.html">
-        <img src="../images/CircaFrax_Logo.png" alt="logo">
-        CircaFrax
+      <a class="logo" href="/">
+        <img src="/images/CircaFrax_Logo.png" alt="logo">
       </a>
       <nav class="site-nav">
-        <a href="../index.html">Accueil</a>
-        <a class="active" href="../moteur/">Moteur</a>
-        <a href="../codex/">Codex</a>
-        <a href="../eca/">ECA</a>
-        <a href="../atelier.html">Atelier</a>
-      </nav>
+        <a href="/">Accueil</a>
+        <a class="active" href="/moteur/">Moteur</a>
+        <a href="/codex/">Codex</a>
+        <a href="/eca/">ECA</a>
+        <a href="/atelier.html">Atelier</a>
+</nav>
     </div>
   </header>
   <main>
-    <!-- ==================== HERO ==================== -->
+    
     <!-- ==================== HERO ==================== -->
     <section class="hero">
       <div class="wrap">
@@ -266,71 +256,75 @@
       </div>
     </section>
   </main>
-  </main>
   <!-- ==================== FOOTER ==================== -->
   <footer class="site-footer">
     <div class="wrap">
       <hr class="footer-hr">
       <div class="footer-grid">
         <div class="footer-brand">
-          <h4><img src="../images/CircaFrax_Logo.png" alt="logo">CircaFrax</h4>
+          <h4><img src="/images/CircaFrax_Logo.png" alt="logo">CircaFrax</h4>
           <p>Outils libres, gratuits, hors ligne, made in France.</p>
-          <p style="margin-top:12px">© 2026 CircaFrax<br><a href="../mentions-legales.html">Mentions légales</a></p>
+          <p style="margin-top:12px">© 2026 CircaFrax<br><a href="/mentions-legales.html">Mentions légales</a></p>
         </div>
         <div>
           <h4>CircaFrax</h4>
-          <a href="../equipe.html">Equipe</a>
-          <a href="../partenaires.html">Partenaires</a>
-          <a href="../contact.html">Contact</a>
+          <a href="/equipe.html">Equipe</a>
+          <a href="/partenaires.html">Partenaires</a>
+          <a href="/contact.html">Contact</a>
         </div>
         <div>
           <h4>Liens rapides</h4>
           <a href="https://github.com/CircaFrax" target="_blank" rel="noopener">GitHub</a>
-          <a href="../moteur/">Moteur</a>
-          <a href="../codex/">Codex</a>
+          <a href="/moteur/">Moteur</a>
+          <a href="/codex/">Codex</a>
         </div>
         <div>
           <h4>Soutien</h4>
-          <a href="../bientot.html">Section design</a>
-          <a href="../bientot.html">Donation OpenCollective</a>
-          <a href="../bientot.html">Buy me a coffee</a>
+          <a href="/bientot.html">Section design</a>
+          <a href="/bientot.html">Donation OpenCollective</a>
+          <a href="/bientot.html">Buy me a coffee</a>
         </div>
       </div>
     </div>
   </footer>
+  
   <!-- Toast pour le partage -->
   <div id="toast" class="toast"></div>
   <script>
-    function showToast(msg){
-      const t=document.getElementById('toast');
-      if(!t) return;
-      t.textContent=msg;
-      t.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+function showToast(msg){
+  const t = document.getElementById('toast');
+  if(!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+async function shareCircaFrax(){
+  // URL propre de la page actuelle, sans index.html à la fin
+  const url = window.location.href.replace(/index\.html$/, '');
+  const shareData = {
+    title: document.title,
+    text: document.querySelector('meta[property="og:description"]')?.content || "Outils libres, gratuits, hors ligne, made in France. Sans installateur, sans compte.",
+    url: url
+  };
+
+  if(navigator.share){
+    try{
+      await navigator.share(shareData);
+      showToast("Partagé !");
+      return;
+    }catch(e){
+      if(e && e.name === "AbortError") return;
     }
-    async function shareCircaFrax(){
-      const shareData={
-        title: document.title,
-        text: "CircaFrax — Moteur EPROM, fiches vérifiées, sans publicité.",
-        url: window.location.href
-      };
-      if(navigator.share){
-        try{
-          await navigator.share(shareData);
-          showToast("Partagé !");
-          return;
-        }catch(e){
-          if(e && e.name==="AbortError") return;
-        }
-      }
-      try{
-        await navigator.clipboard.writeText(shareData.url);
-        showToast("Lien copié dans le presse-papier !");
-      }catch{
-        showToast(shareData.url);
-      }
-    }
+  }
+  try{
+    await navigator.clipboard.writeText(url);
+    showToast("Lien copié dans le presse-papier !");
+  }catch{
+    showToast(url);
+  }
+}
   </script>
 </body>
-                                      </html>
+</html>
