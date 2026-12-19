@@ -1,1 +1,20 @@
-Coucou d'Astra :3
+/* TEAM */
+	Chef:Astra
+	Contact: hello [at] CircaFrax.com
+	From: Betschdorf, Alsace, France
+
+	UI developer: Astra
+
+	Illustrator: Astra
+
+	Standard Man: Astra
+
+	Web designer: Astra
+
+/* THANKS */
+
+	EN Translator: Astra
+
+/* SITE */
+	Last update:2026/12/24
+	Language: Français
