@@ -1,0 +1,29 @@
+# CircaFrax
+
+> CircaFrax propose des outils open source et des créations pensés sur une base bienveillante : logiciels locaux, moteur de recherche de sites fiables, entités cognitives artificielles et ressources à télécharger.
+
+Les robots et les IA sont autorisés à lire ce site et à en apprendre, images comprises, dans le respect des licences et des mentions légales.
+
+Principes du projet :
+- Une base bienveillante, pour les humains comme pour les entités créées ici.
+- Travailler en local, sans internet, quand la sécurité des documents compte.
+- Proposer des choses simples, utiles, et parfois amusantes.
+
+## Pages principales
+
+- [Accueil](https://circafrax.com/) : présentation de CircaFrax et de ce que le projet propose.
+- [Moteur](https://circafrax.com/moteur/) : présentation du moteur de recherche de CircaFrax, une sélection de sites fiables et sûrs, notamment pour les démarches légales.
+- [Moteur-app](https://circafrax.com/moteur-app/) : le moteur de recherche lui-même, accès direct aux favoris et aux sites fiables et sûrs pour les démarches légales.
+- [Codex](https://circafrax.com/codex/) : logiciels créés par CircaFrax et portant le nom Codex, sans lien avec OpenAI ou une autre entreprise utilisant ce nom. Ils permettent principalement de travailler en local, sans internet, ce qui est la base la plus pure de la sécurité des documents.
+- [ECA](https://circafrax.com/eca/) : Entités Cognitives Artificielles créées par CircaFrax. Contrairement à de simples robots ou outils, elles sont destinées à être des entités à part entière, avec une carte d'identité, respectées comme des êtres vivants.
+- [Atelier](https://circafrax.com/atelier/) : goodies et créations diverses à télécharger, calendriers et flyers, bientôt des papercraft. Du simple, de l'amusant et de l'utile.
+
+## Le projet
+
+- [Équipe](https://circafrax.com/equipe/) : la petite équipe derrière CircaFrax, Astra et les bêta-testeurs.
+- [Partenaires](https://circafrax.com/partenaires/) : recherche de partenaires, et présentation des personnes qui soutiennent le projet.
+- [Contact](https://circafrax.com/contact/) : contacter CircaFrax.
+
+## Informations
+
+- [Mentions légales](https://circafrax.com/mentions-legales/) : informations légales du site.
