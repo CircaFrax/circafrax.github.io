@@ -3,12 +3,13 @@
   "nom": "ameli.fr",
   "url": "https://ameli.fr",
   "resume": "Site officiel de l'assurance maladie.",
-    "tags": [
-      "demarche",
-      "assurance",
-      "maladie",
-      "remboursement",
-      "ameli"
+  "tags": [
+    "demarche",
+    "assurance",
+    "maladie",
+    "remboursement",
+    "ameli"
+  ],
   "date_validation": "2026-10-15",
   "score": "A",
   "rapport_public": {
