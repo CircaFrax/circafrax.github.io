@@ -3,7 +3,7 @@
   "nom": "data.culture.gouv.fr",
   "url": "https://data.culture.gouv.fr",
   "resume": "plateforme thématique de data.gouv.fr dédiée à la culture.",
-  "tags": [musées, patrimoine, opendata, culture, gouv],
+  "tags": ["musées", "patrimoine", "opendata", "culture", "gouv"],
   "date_validation": "2026-10-15",
   "score": "A",
   "rapport_public": {
