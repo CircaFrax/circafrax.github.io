@@ -199,7 +199,7 @@ function render(list, isInitial=false){
       <div style="font-size:11.5px;color:#6b7280;margin:4px 0">${f.url||''}</div>
       <p>${f.resume||''}</p>
       <div style="margin-top:8px">${(f.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-      <div style="margin-top:8px"><a href="fiches/${f.id}.json" target="_blank" style="font-size:11px;color:#334155;text-decoration:underline">voir fiche</a> • <a href="${f.url}" target="_blank" rel="noopener" style="font-size:11px;color:#334155;text-decoration:underline">ouvrir site</a></div>
+      <div style="margin-top:8px"><a href="fiche/?id=${encodeURIComponent(f.id)}" target="_blank" rel="noopener" style="font-size:11px;color:#334155;text-decoration:underline">voir fiche</a> • <a href="${f.url}" target="_blank" rel="noopener" style="font-size:11px;color:#334155;text-decoration:underline">ouvrir site</a></div>
     `;
     RESULTS.appendChild(div);
   }
