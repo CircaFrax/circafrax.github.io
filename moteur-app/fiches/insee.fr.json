@@ -3,7 +3,7 @@
   "nom": "insee.fr",
   "url": "https://insee.fr",
   "resume": "Organisme public français chargé de collecter, produire, analyser et diffuser les statistiques officielles sur l'économie et la société.",
-  "tags": [insee, statistiques, donnees, economie, demographie, emploi, gouv],
+  "tags": ["insee", "statistiques", "donnees", "economie", "demographie", "emploi", "gouv"],
   "date_validation": "2026-10-15",
   "score": "A",
   "rapport_public": {
