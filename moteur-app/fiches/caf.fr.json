@@ -3,7 +3,7 @@
   "nom": "caf.fr",
   "url": "https://caf.fr",
   "resume": "Site de la caisse d'allocation familliale.",
-  "tags": [caf, allocation, allocations, gouv],
+  "tags": ["caf", "allocation", "allocations", "gouv"],
   "date_validation": "2026-10-15",
   "score": "A",
   "rapport_public": {
