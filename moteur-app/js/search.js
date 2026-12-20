@@ -1,52 +1,67 @@
-/** CircaFrax EPROM - search.js v2 multi-mots */
+/** CircaFrax EPROM - search.js v3 */
 const RESULTS = document.getElementById('results');
 const STATS = document.getElementById('stats');
 const DEBUG = document.getElementById('debug');
 const Q = document.getElementById('q');
-
+const BRAND = document.getElementById('brand');
 let FICHES = [];
 
 function log(msg){ if(DEBUG) DEBUG.textContent += msg + "\n"; }
 
-function render(list){
+function render(list, isInitial=false){
   RESULTS.innerHTML = '';
+  if(isInitial){
+    STATS.innerHTML = `Tapez pour commencer • <b>${FICHES.length} fiches vérifiées disponibles</b>`;
+    return;
+  }
   if(!list.length){
-    RESULTS.innerHTML = '<p>Aucune fiche pour cette recherche.</p>';
-    STATS.textContent = `0 / ${FICHES.length} fiches`;
+    RESULTS.innerHTML = '<p style="text-align:center;color:#6b7280;margin-top:24px">Aucune fiche pour cette recherche.</p>';
+    STATS.innerHTML = `0 résultat • <b>${FICHES.length} fiches vérifiées disponibles</b>`;
     return;
   }
   for(const f of list){
     const div = document.createElement('div');
     div.className = 'card';
     div.innerHTML = `
-      <div style="display:flex;justify-content:space-between">
-        <strong>${f.nom || f.id}</strong>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong><a href="${f.url}" target="_blank" rel="noopener" title="Ouvrir le site">${f.nom || f.id}</a></strong>
         <span class="score">${f.score||''}</span>
       </div>
-      <div style="font-size:12px;color:#6b7280;margin:4px 0">${f.url||''}</div>
-      <p style="font-size:13px;line-height:1.5">${f.resume||''}</p>
+      <div style="font-size:11.5px;color:#6b7280;margin:4px 0">${f.url||''}</div>
+      <p>${f.resume||''}</p>
       <div style="margin-top:8px">${(f.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-      <div style="margin-top:8px"><a href="fiches/${f.id}.json" target="_blank" style="font-size:11px">voir fiche JSON</a> • <a href="${f.url}" target="_blank" style="font-size:11px">ouvrir site</a></div>
+      <div style="margin-top:8px"><a href="fiche/?id=${encodeURIComponent(f.id)}" target="_blank" rel="noopener" style="font-size:11px;color:#334155;text-decoration:underline">voir fiche</a> • <a href="${f.url}" target="_blank" rel="noopener" style="font-size:11px;color:#334155;text-decoration:underline">ouvrir site</a></div>
     `;
     RESULTS.appendChild(div);
   }
-  STATS.textContent = `${list.length} / ${FICHES.length} fiches`;
+  if(list.length === FICHES.length){
+    STATS.innerHTML = `<b>${FICHES.length} fiches vérifiées disponibles</b> • tapez pour filtrer`;
+  } else {
+    STATS.innerHTML = `${list.length} résultat${list.length>1?'s':''} sur <b>${FICHES.length} fiches vérifiées</b>`;
+  }
 }
 
 function filter(){
   const raw = (Q.value||'').toLowerCase().trim();
-  if(!raw){ render(FICHES); return; }
-  
-  // coupe sur espaces ET virgules, enlève les mots vides
+  if(!raw){
+    render([], true);
+    return;
+  }
   const mots = raw.split(/[\s,]+/).filter(Boolean);
-  
   const out = FICHES.filter(f=>{
     const hay = `${f.id} ${f.nom} ${f.resume} ${f.url} ${(f.tags||[]).join(' ')}`.toLowerCase();
-    // ET logique : tous les mots doivent être présents
     return mots.every(m => hay.includes(m));
   });
   render(out);
-  log(`recherche: "${raw}" → mots: [${mots.join(', ')}] → ${out.length} résultats`);
+  log(`recherche: "${raw}" → [${mots.join(', ')}] → ${out.length} résultats`);
+}
+
+function resetSearch(){
+  Q.value = '';
+  render([], true);
+  Q.focus();
+  window.scrollTo({top:0, behavior:'smooth'});
+  log('reset par clic sur le titre');
 }
 
 async function load(){
@@ -58,12 +73,13 @@ async function load(){
     const data = await r.json();
     FICHES = Array.isArray(data) ? data : (data.fiches || []);
     log(`OK ${FICHES.length} fiches: ${FICHES.map(f=>f.id).join(', ')}`);
-    render(FICHES);
+    render([], true);
   }catch(e){
     log('ERREUR: ' + e.message);
-    STATS.textContent = 'Erreur chargement index.json — ' + e.message;
+    STATS.textContent = 'Erreur chargement : ' + e.message;
   }
 }
 
 Q.addEventListener('input', filter);
+BRAND.addEventListener('click', resetSearch);
 load();
