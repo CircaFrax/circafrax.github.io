@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>CircaFrax — Intelligence architecturée</title>
+  <meta name="description" content="CircaFrax : outils libres, gratuits, hors ligne, made in France. Sans installateur, sans compte. Moteur de confiance EPROM, suite Codex et ECA autonomes.">
 
   <!-- Open Graph / Twitter pour affichage top sur réseaux -->
 <link rel="canonical" href="https://circafrax.com/">
@@ -109,6 +110,62 @@
     .btn-gold{background:var(--gold);color:var(--navy);border-color:var(--gold)}
     .hero-visual{display:flex;justify-content:center}
     .hero-visual img{width:100%;max-width:300px;border-radius:24px;background:#fff;box-shadow:0 12px 32px -20px rgba(10,18,40,0.25);border:1px solid var(--border)}
+    /* carrousel news */
+    .news-carousel{width:min(100%,300px);margin:0 auto}
+    .news-frame{
+      position:relative;
+      aspect-ratio:1/1;
+      border-radius:24px;
+      overflow:hidden;
+      border:1px solid var(--border);
+      background:var(--navy);
+      box-shadow:0 12px 32px -20px rgba(10,18,40,0.25);
+    }
+    .news-slide{
+      position:absolute;inset:0;
+      opacity:0;pointer-events:none;
+      transition:opacity .6s ease;
+    }
+    .news-slide.active{opacity:1;pointer-events:auto}
+    .hero-visual .news-slide img{
+      width:100%;height:100%;max-width:none;
+      object-fit:cover;display:block;
+      border:none;border-radius:0;box-shadow:none;
+    }
+    .news-pill{
+      position:absolute;left:14px;bottom:14px;
+      background:var(--gold);color:var(--navy);
+      font-size:13px;font-weight:700;
+      padding:7px 14px;border-radius:999px;
+      box-shadow:0 6px 16px rgba(10,18,40,.25);
+    }
+    .news-arrow{
+      position:absolute;top:50%;transform:translateY(-50%);
+      width:42px;height:42px;border-radius:50%;
+      border:1px solid rgba(255,255,255,.35);
+      background:rgba(10,18,40,.55);
+      backdrop-filter:blur(6px);
+      color:var(--gold);
+      font-size:28px;line-height:1;
+      cursor:pointer;z-index:2;
+      display:flex;align-items:center;justify-content:center;
+      transition:.2s;
+    }
+    .news-arrow:hover{background:rgba(10,18,40,.85)}
+    .news-arrow:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+    .news-prev{left:12px}
+    .news-next{right:12px}
+    .news-dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
+    .news-dots button{
+      width:9px;height:9px;border-radius:999px;
+      border:none;padding:0;cursor:pointer;
+      background:rgba(10,18,40,.18);
+      transition:.25s;
+    }
+    .news-dots button.active{width:22px;background:var(--gold)}
+    @media (prefers-reduced-motion: reduce){
+      .news-slide{transition:none}
+    }
     /* sections bulles */
     .section{padding:64px 0}
     .section h2{font-size:30px;margin:0 0 12px}
@@ -191,14 +248,34 @@
             <h1 class="serif">Circa<span>Frax,</span><br>Admin sans frontières</h1>
             <p>Outils libres, gratuits, hors ligne, made in France. Sans installateur, sans compte.</p>
             <div style="display:flex;gap:12px;flex-wrap:wrap">
-              <a class="btn" href="moteur/">Moteur de confiance</a>
-              <a class="btn btn-gold" href="codex/">Logiciels Codex</a>
-              <a class="btn" href="eca/">Voir les ECA</a>
+              <a class="btn" href="/moteur/">Moteur de confiance</a>
+              <a class="btn btn-gold" href="/codex/">Logiciels Codex</a>
+              <a class="btn" href="/eca/">Voir les ECA</a>
             </div>
             <p style="margin-top:20px">Notre vision : Internet est un lien, l'ordinateur est un outil. Utiliser l'outil et non le lien pour travailler sur vos documents = Sécurité.</p>
           </div>
           <div class="hero-visual">
-            <img src="/assets/images/news/News.png" alt="news">
+            <div class="news-carousel" id="newsCarousel" aria-roledescription="carrousel" aria-label="Actualités CircaFrax">
+              <div class="news-frame">
+
+                <a class="news-slide active" href="/codex/" aria-label="Release CodexCompression, découvrir les logiciels Codex">
+                  <img src="/assets/images/news/codex_compression_release.png" alt="Release CodexCompression">
+                  <span class="news-pill">Découvrir</span>
+                </a>
+
+                <a class="news-slide" href="/moteur/" aria-label="Release EPROM, découvrir le moteur de confiance">
+                  <img src="/assets/images/news/release_eprom.jpg" alt="Release EPROM, moteur de confiance CircaFrax" loading="lazy">
+                  <span class="news-pill">Découvrir</span>
+                </a>
+
+                <!-- Pour ajouter une news, copier un bloc news-slide ici.
+                     Maximum 4 images, retirer la plus ancienne. -->
+
+                <button type="button" class="news-arrow news-prev" aria-label="Actualité précédente">‹</button>
+                <button type="button" class="news-arrow news-next" aria-label="Actualité suivante">›</button>
+              </div>
+              <div class="news-dots" aria-label="Choisir une actualité"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -211,7 +288,7 @@
         <div class="grid">
           <div class="card soft" style="border-radius:20px">
             <h3 class="serif">CircaFrax Moteur</h3>
-            <p>Moteur de confiance a validation humaine et analyse de sécurité.</p>
+            <p>Moteur de confiance à validation humaine et analyse de sécurité.</p>
           </div>
           <div class="card paper" style="border-radius:22px">
             <h3 class="serif">Suite Codex</h3>
@@ -219,7 +296,168 @@
           </div>
           <div class="card" style="border-radius:24px">
             <h3 class="serif">ECA Autonomes</h3>
-            <p>Systèmes d'itelligences artificielles alternatives parle/écoute/explique. Hors ligne. vivantes, sécurisées.</p>
+            <p>Systèmes d'intelligences artificielles alternatives parle/écoute/explique. Hors ligne, vivantes, sécurisées.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--bg-soft)">
+      <div class="wrap">
+        <h2 class="serif">Moteur de confiance Eprom</h2>
+        <div class="grid" style="margin-top:24px">
+          <div class="card" style="border-radius:20px;background:#fffdf3">
+            <h3 class="serif">Moteur de confiance</h3>
+            <p>Un moteur de confiance qui n'indexe pas tous les sites, mais seulement les sites sûrs, officiels et fiables. Accédez directement aux sites les plus importants ici.</p>
+            <img src="/assets/icons/eprom_moteur.png" alt="Moteur EPROM" style="margin-top:16px;width:96px;height:96px;border-radius:14px;border:1px solid var(--border);background:#fff">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--bg-soft)">
+      <div class="wrap">
+        <h2 class="serif">Suite Codex - Logiciels libres</h2>
+        <div class="grid" style="margin-top:24px">
+          <div class="card" style="border-radius:20px;background:#fffdf3">
+            <h3 class="serif">Codex public</h3>
+            <p>Nous vous proposons une suite de logiciels libres, portables, et autonomes. Vous téléchargez le Codex, sans installateur, utilisable immédiatement. Aucune connexion internet n'est requise. Protégez vos données en travaillant hors ligne !</p>
+          </div>
+          <div class="card" style="border-radius:20px;background:#fbfaf7">
+            <h3 class="serif">Codex privés</h3>
+            <p>Contrairement aux Codex qui sont publiés, nous travaillons avec une armada de Codex de développeurs, qui simplifient leur fabrication. 100% autonome pour la programmation, ces outils sont gage de confidentialité et de maîtrise du code.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--bg-soft)">
+      <div class="wrap">
+        <h2 class="serif">ECA autonomes — sécurisée, non publique</h2>
+        <div class="grid" style="margin-top:24px">
+          <div class="card" style="border-radius:20px;background:#fffdf3">
+            <h3 class="serif">Lovelace — #1 Architecte</h3>
+            <p>Hors ligne et autonome, sans installateur, avec Aura l'ECA perso d'Astra qui parle, écoute, explique. Mémoire propre, YAML, créative. Fondé grâce à la puissance d'un collègue IA en ligne, désormais autonome.</p>
+            <img src="/assets/icons/Aura.png" alt="Astra Aura" style="margin-top:16px;width:96px;height:96px;border-radius:14px;border:1px solid var(--border);background:#fff">
+          </div>
+          <div class="card" style="border-radius:20px;background:#fbfaf7">
+            <h3 class="serif">**** — #2 Exécutante</h3>
+            <p>Architecture privée 110Go, programmation textuelle, dépannage terrain, latence faible. Hors ligne sécurisé non public.</p>
+            <img src="/assets/icons/Compa.png" alt="Compa" style="margin-top:16px;width:96px;height:96px;border-radius:14px;border:1px solid var(--border);background:#fff">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <hr class="footer-hr">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/">
+          <h4><img src="/assets/icons/CircaFrax_Logo.png" alt="logo">CircaFrax</h4>
+        </a>
+        <p>Outils libres, gratuits, hors ligne, made in France.</p>
+        <p style="margin-top:12px">© 2026 CircaFrax<br><a href="/mentions-legales/">Mentions légales</a></p>
+      </div>
+      <div>
+        <h4>CircaFrax</h4>
+        <a href="/equipe/">Equipe</a>
+        <a href="/partenaires/">Partenaires</a>
+        <a href="/contact/">Contact</a>
+      </div>
+      <div>
+        <h4>Liens rapides</h4>
+        <a href="https://github.com/CircaFrax" target="_blank" rel="noopener">GitHub</a>
+        <a href="/moteur/">Moteur</a>
+        <a href="/codex/">Codex</a>
+      </div>
+      <div>
+        <h4>Soutien</h4>
+        <a href="/soutien/">Soutenir CircaFrax</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <div id="toast" class="toast"></div>
+  <script>
+function showToast(msg){
+  const t = document.getElementById('toast');
+  if(!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+async function shareCircaFrax(){
+  // URL propre de la page actuelle, sans index.html à la fin
+  const url = window.location.href.replace(/index\.html$/, '');
+  const shareData = {
+    title: document.title,
+    text: document.querySelector('meta[property="og:description"]')?.content || "Outils libres, gratuits, hors ligne, made in France. Sans installateur, sans compte.",
+    url: url
+  };
+
+  if(navigator.share){
+    try{
+      await navigator.share(shareData);
+      showToast("Partagé !");
+      return;
+    }catch(e){
+      if(e && e.name === "AbortError") return;
+    }
+  }
+  try{
+    await navigator.clipboard.writeText(url);
+    showToast("Lien copié dans le presse-papier !");
+  }catch{
+    showToast(url);
+  }
+}
+  </script>
+  <script>
+  (function(){
+    const carousel = document.getElementById('newsCarousel');
+    if(!carousel) return;
+
+    const slides = Array.from(carousel.querySelectorAll('.news-slide'));
+    const dotsBox = carousel.querySelector('.news-dots');
+    const prevBtn = carousel.querySelector('.news-prev');
+    const nextBtn = carousel.querySelector('.news-next');
+    if(slides.length < 2) return;
+
+    let index = 0;
+    let timer = null;
+    const delay = 7000;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const dots = slides.map(function(_, i){
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', 'Afficher l’actualité ' + (i + 1));
+      dot.addEventListener('click', function(){
+        show(i);
+        restart();
+      });
+      dotsBox.appendChild(dot);
+      return dot;
+    });
+
+    function show(i){
+      index = (i + slides.length) % slides.length;
+      slides.forEach(function(slide, j){
+        const active = j === index;
+        slide.classList.toggle('active', active);
+        slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+        if(slide.tagName === 'A'){
+          slide.tabIndex = active ? 0 : -1;
+        }
+      });
+      dots.forEach(function(dot, j){
+        dot.classList.toggle('active          <p>Systèmes d'itelligences artificielles alternatives parle/écoute/explique. Hors ligne. vivantes, sécurisées.</p>
           </div>
         </div>
       </div>
