@@ -8,6 +8,16 @@ let FICHES = [];
 
 function log(msg){ if(DEBUG) DEBUG.textContent += msg + "\n"; }
 
+function normaliser(texte){
+  return String(texte || '')
+    .toLowerCase()
+    .replace(/œ/g, 'oe')
+    .replace(/æ/g, 'ae')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
 function render(list, isInitial=false){
   RESULTS.innerHTML = '';
   if(isInitial){
@@ -42,14 +52,20 @@ function render(list, isInitial=false){
 }
 
 function filter(){
-  const raw = (Q.value||'').toLowerCase().trim();
-  if(!raw){
+  const raw = Q.value || '';
+  const mots = normaliser(raw).split(' ').filter(Boolean);
+  if(!mots.length){
     render([], true);
     return;
   }
-  const mots = raw.split(/[\s,]+/).filter(Boolean);
   const out = FICHES.filter(f=>{
-    const hay = `${f.id} ${f.nom} ${f.resume} ${f.url} ${(f.tags||[]).join(' ')}`.toLowerCase();
+    const hay = normaliser(
+      (f.id || '') + ' ' +
+      (f.nom || '') + ' ' +
+      (f.resume || '') + ' ' +
+      (f.url || '') + ' ' +
+      (f.tags || []).join(' ')
+    );
     return mots.every(m => hay.includes(m));
   });
   render(out);
