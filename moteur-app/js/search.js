@@ -41,35 +41,81 @@ function afficherStats(morceaux){
   }
 }
 function render(list, isInitial=false){
-  RESULTS.innerHTML = '';
+  RESULTS.replaceChildren();
   if(isInitial){
-    STATS.innerHTML = `Tapez pour commencer • <b>${FICHES.length} fiches vérifiées disponibles</b>`;
+    afficherStats([
+      ['Tapez pour commencer • ', false],
+      [FICHES.length + ' fiches vérifiées disponibles', true]
+    ]);
     return;
   }
   if(!list.length){
-    RESULTS.innerHTML = '<p style="text-align:center;color:#6b7280;margin-top:24px">Aucune fiche pour cette recherche.</p>';
-    STATS.innerHTML = `0 résultat • <b>${FICHES.length} fiches vérifiées disponibles</b>`;
+    RESULTS.appendChild(creerElement('p', 'aucun-resultat', 'Aucune fiche pour cette recherche.'));
+    afficherStats([
+      ['0 résultat • ', false],
+      [FICHES.length + ' fiches vérifiées disponibles', true]
+    ]);
     return;
   }
   for(const f of list){
-    const div = document.createElement('div');
-    div.className = 'card';
-    div.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong><a href="${f.url}" target="_blank" rel="noopener" title="Ouvrir le site">${f.nom || f.id}</a></strong>
-        <span class="score">${f.score||''}</span>
-      </div>
-      <div style="font-size:11.5px;color:#6b7280;margin:4px 0">${f.url||''}</div>
-      <p>${f.resume||''}</p>
-      <div style="margin-top:8px">${(f.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-      <div style="margin-top:8px"><a href="fiche/?id=${encodeURIComponent(f.id)}" target="_blank" rel="noopener" style="font-size:11px;color:#334155;text-decoration:underline">voir fiche</a> • <a href="${f.url}" target="_blank" rel="noopener" style="font-size:11px;color:#334155;text-decoration:underline">ouvrir site</a></div>
-    `;
+    const div = creerElement('div', 'card');
+    const url = urlHttps(f.url);
+
+    const haut = creerElement('div', 'card-top');
+    const titre = creerElement('strong');
+    if(url){
+      const lienTitre = creerElement('a', '', f.nom || f.id || 'Sans nom');
+      lienTitre.href = url;
+      lienTitre.target = '_blank';
+      lienTitre.rel = 'noopener';
+      lienTitre.title = 'Ouvrir le site';
+      titre.appendChild(lienTitre);
+    } else {
+      titre.textContent = f.nom || f.id || 'Sans nom';
+    }
+    haut.appendChild(titre);
+    if(f.score) haut.appendChild(creerElement('span', 'score', String(f.score)));
+    div.appendChild(haut);
+
+    div.appendChild(creerElement('div', 'card-url', f.url || ''));
+    div.appendChild(creerElement('p', '', f.resume || ''));
+
+    if(Array.isArray(f.tags) && f.tags.length){
+      const tags = creerElement('div', 'card-tags');
+      for(const t of f.tags){
+        tags.appendChild(creerElement('span', 'tag', String(t)));
+      }
+      div.appendChild(tags);
+    }
+
+    const liens = creerElement('div', 'card-links');
+    const voir = creerElement('a', '', 'voir fiche');
+    voir.href = 'fiche/?id=' + encodeURIComponent(f.id || '');
+    voir.target = '_blank';
+    voir.rel = 'noopener';
+    liens.appendChild(voir);
+    if(url){
+      liens.appendChild(document.createTextNode(' • '));
+      const ouvrir = creerElement('a', '', 'ouvrir site');
+      ouvrir.href = url;
+      ouvrir.target = '_blank';
+      ouvrir.rel = 'noopener';
+      liens.appendChild(ouvrir);
+    }
+    div.appendChild(liens);
+
     RESULTS.appendChild(div);
   }
   if(list.length === FICHES.length){
-    STATS.innerHTML = `<b>${FICHES.length} fiches vérifiées disponibles</b> • tapez pour filtrer`;
+    afficherStats([
+      [FICHES.length + ' fiches vérifiées disponibles', true],
+      [' • tapez pour filtrer', false]
+    ]);
   } else {
-    STATS.innerHTML = `${list.length} résultat${list.length>1?'s':''} sur <b>${FICHES.length} fiches vérifiées</b>`;
+    afficherStats([
+      [list.length + ' résultat' + (list.length > 1 ? 's' : '') + ' sur ', false],
+      [FICHES.length + ' fiches vérifiées', true]
+    ]);
   }
 }
 
