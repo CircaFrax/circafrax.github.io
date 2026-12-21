@@ -18,6 +18,28 @@ function normaliser(texte){
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 }
+function creerElement(balise, classe, texte){
+  const el = document.createElement(balise);
+  if(classe) el.className = classe;
+  if(texte !== undefined) el.textContent = texte;
+  return el;
+}
+
+function urlHttps(valeur){
+  try{
+    const u = new URL(valeur);
+    return u.protocol === 'https:' ? u.href : null;
+  }catch(e){
+    return null;
+  }
+}
+
+function afficherStats(morceaux){
+  STATS.replaceChildren();
+  for(const [texte, gras] of morceaux){
+    STATS.appendChild(gras ? creerElement('b', '', texte) : document.createTextNode(texte));
+  }
+}
 function render(list, isInitial=false){
   RESULTS.innerHTML = '';
   if(isInitial){
