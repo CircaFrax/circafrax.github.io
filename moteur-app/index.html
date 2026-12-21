@@ -119,10 +119,12 @@
     .console-wrap{
       margin-top:80px;padding-top:28px;border-top:1px dashed var(--border);
     }
-    .console-wrap h4{
+    .console-wrap summary{
       font-size:10px;letter-spacing:.12em;text-transform:uppercase;
-      color:#9aa0ad;margin:0 0 8px;
+      color:#9aa0ad;cursor:pointer;user-select:none;
     }
+    .console-wrap summary:hover{color:var(--navy)}
+    .console-wrap summary::marker{color:var(--gold)}
     #debug{
       background:#0a1228;color:#cbd5e1;
       padding:12px 14px;border-radius:10px;
