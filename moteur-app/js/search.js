@@ -18,6 +18,7 @@ function normaliser(texte){
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 }
+
 function creerElement(balise, classe, texte){
   const el = document.createElement(balise);
   if(classe) el.className = classe;
@@ -40,6 +41,7 @@ function afficherStats(morceaux){
     STATS.appendChild(gras ? creerElement('b', '', texte) : document.createTextNode(texte));
   }
 }
+
 function render(list, isInitial=false){
   RESULTS.replaceChildren();
   if(isInitial){
