@@ -1,4 +1,4 @@
-/** CircaFrax EPROM - search.js v5 */
+/** CircaFrax EPROM - search.js v6 */
 const RESULTS = document.getElementById('results');
 const STATS = document.getElementById('stats');
 const DEBUG = document.getElementById('debug');
@@ -150,6 +150,36 @@ function resetSearch(){
   log('reset par clic sur le titre');
 }
 
+function validerFiches(liste){
+  const valides = [];
+  const idsVus = new Set();
+  liste.forEach(function(f, index){
+    const etiquette = (f && f.id) ? f.id : 'fiche n°' + (index + 1);
+    if(!f || typeof f !== 'object'){
+      log('ATTENTION ' + etiquette + ' : fiche illisible, ignorée');
+      return;
+    }
+    if(!f.id || !/^[a-z0-9.-]+$/i.test(f.id) || f.id.includes('..')){
+      log('ATTENTION ' + etiquette + ' : identifiant absent ou invalide, fiche ignorée');
+      return;
+    }
+    if(idsVus.has(f.id)){
+      log('ATTENTION ' + f.id + ' : identifiant en double, fiche ignorée');
+      return;
+    }
+    idsVus.add(f.id);
+    if(!f.nom) log('ATTENTION ' + f.id + ' : nom manquant');
+    if(!f.resume) log('ATTENTION ' + f.id + ' : résumé manquant');
+    if(!urlHttps(f.url)) log('ATTENTION ' + f.id + ' : URL absente ou non https');
+    if(f.tags !== undefined && !Array.isArray(f.tags)){
+      log('ATTENTION ' + f.id + ' : tags illisibles, remplacés par une liste vide');
+      f.tags = [];
+    }
+    valides.push(f);
+  });
+  return valides;
+}
+
 async function load(){
   log('Chargement fiches/index.json ...');
   try{
@@ -157,8 +187,13 @@ async function load(){
     log(`fetch status: ${r.status}`);
     if(!r.ok) throw new Error('HTTP '+r.status);
     const data = await r.json();
-    FICHES = Array.isArray(data) ? data : (data.fiches || []);
+    const brutes = Array.isArray(data) ? data : (data.fiches || null);
+    if(!Array.isArray(brutes)) throw new Error('Format index.json inattendu');
+    FICHES = validerFiches(brutes);
     log(`OK ${FICHES.length} fiches: ${FICHES.map(f=>f.id).join(', ')}`);
+    if(FICHES.length !== brutes.length){
+      log((brutes.length - FICHES.length) + ' fiche(s) ignorée(s), voir les ATTENTION ci-dessus');
+    }
     render([], true);
   }catch(e){
     log('ERREUR: ' + e.message);
