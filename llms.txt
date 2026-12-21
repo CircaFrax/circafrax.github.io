@@ -24,6 +24,9 @@ Principes du projet :
 - [Partenaires](https://circafrax.com/partenaires/) : recherche de partenaires, et présentation des personnes qui soutiennent le projet.
 - [Contact](https://circafrax.com/contact/) : contacter CircaFrax.
 
+## Soutenir
+- [Soutenir CircaFrax](https://circafrax.com/soutien/) : page de soutien libre. Les outils CircaFrax restent gratuits. Soutien possible via un café Buy Me a Coffee (bientôt) ou l'achat du livre de coloriage Astra et Circa sur Amazon, et soutien sans dépenser en partageant ou en testant les logiciels.
+
 ## Informations
 
 - [Mentions légales](https://circafrax.com/mentions-legales/) : informations légales du site.
