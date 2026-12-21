@@ -1,4 +1,4 @@
-/** CircaFrax EPROM - search.js v4 */
+/** CircaFrax EPROM - search.js v5 */
 const RESULTS = document.getElementById('results');
 const STATS = document.getElementById('stats');
 const DEBUG = document.getElementById('debug');
