@@ -437,7 +437,7 @@ async function shareCircaFrax(){
     const dots = slides.map(function(_, i){
       const dot = document.createElement('button');
       dot.type = 'button';
-            dot.setAttribute('aria-label', "Afficher l'actualité " + (i + 1));
+      dot.setAttribute('aria-label', "Afficher l'actualité " + (i + 1));
       dot.addEventListener('click', function(){
         show(i);
         restart();
@@ -457,126 +457,54 @@ async function shareCircaFrax(){
         }
       });
       dots.forEach(function(dot, j){
-        dot.classList.toggle('active          <p>Systèmes d'itelligences artificielles alternatives parle/écoute/explique. Hors ligne. vivantes, sécurisées.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" style="background:var(--bg-soft)">
-      <div class="wrap">
-        <h2 class="serif">Moteur de confiance Eprom</h2>
-        <div class="grid" style="margin-top:24px">
-          <div class="card" style="border-radius:20px;background:#fffdf3">
-            <h3 class="serif">Moteur de confiance</h3>
-            <p>Un moteur de confiance qui n'indexe pas tout les sites, mais seulement les sites sûrs, officiels et fiables. Accédez directement aux sites les plus importants ici.</p>
-            <img src="/assets/icons/eprom_moteur.png" alt="Astra Aura" style="margin-top:16px;width:96px;height:96px;border-radius:14px;border:1px solid var(--border);background:#fff">
-        </div>
-      </div>
-    </section>
-
-    <section class="section" style="background:var(--bg-soft)">
-      <div class="wrap">
-        <h2 class="serif">Suite Codex - Logiciels libres</h2>
-        <div class="grid" style="margin-top:24px">
-          <div class="card" style="border-radius:20px;background:#fffdf3">
-            <h3 class="serif">Codex public</h3>
-            <p>Nous vous proposont une suite de logiciels libres, portables, et autonomes. Vous télécharger le Codex, sans installateur utilisable immédiatements. Aucune connection internet n'est requise. Protégez vos données en travaillant Hors ligne!</p>
-          </div>
-          <div class="card" style="border-radius:20px;background:#fbfaf7">
-            <h3 class="serif">Codex privés</h3>
-            <p>Contrairement aux Codex qui sont publiés, nous travaillons avec une armada de Codex de développeurs, qui simplifient leur fabrication. 100% autonome pour la programmation, ces outils sont gage de confidentialité et de maitrise du code.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" style="background:var(--bg-soft)">
-      <div class="wrap">
-        <h2 class="serif">ECA autonomes — sécurisée, non publique</h2>
-        <div class="grid" style="margin-top:24px">
-          <div class="card" style="border-radius:20px;background:#fffdf3">
-            <h3 class="serif">Lovelace — #1 Architecte</h3>
-            <p>Hors ligne et autonome, sans installateur, avec Aura l'ECA perso d'Astra qui parle, écoute, explique. Mémoire propre, YAML, créative. fondé grâce à la puissance d'un collègue IA en ligne, désormais autonome.</p>
-            <img src="/assets/icons/Aura.png" alt="Astra Aura" style="margin-top:16px;width:96px;height:96px;border-radius:14px;border:1px solid var(--border);background:#fff">
-          </div>
-          <div class="card" style="border-radius:20px;background:#fbfaf7">
-            <h3 class="serif">**** — #2 Exécutante</h3>
-            <p>Architecture privée 110Go, programmation textuelle, dépannage terrain, latence faible. Hors ligne sécurisé non public.</p>
-            <img src="/assets/icons/Compa.png" alt="Zmapp AI" style="margin-top:16px;width:96px;height:96px;border-radius:14px;border:1px solid var(--border);background:#fff">
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <hr class="footer-hr">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="/">
-          <h4><img src="/assets/icons/CircaFrax_Logo.png" alt="logo">CircaFrax</h4>
-        </a>
-        <p>Outils libres, gratuits, hors ligne, made in France.</p>
-        <p style="margin-top:12px">© 2026 CircaFrax<br><a href="/mentions-legales/">Mentions légales</a></p>
-      </div>
-      <div>
-        <h4>CircaFrax</h4>
-        <a href="/equipe/">Equipe</a>
-        <a href="/partenaires/">Partenaires</a>
-        <a href="/contact/">Contact</a>
-      </div>
-      <div>
-        <h4>Liens rapides</h4>
-        <a href="https://github.com/CircaFrax" target="_blank" rel="noopener">GitHub</a>
-        <a href="/moteur/">Moteur</a>
-        <a href="/codex/">Codex</a>
-      </div>
-      <div>
-        <h4>Soutien</h4>
-        <a href="/soutien/">Soutenir CircaFrax</a>
-      </div>
-    </div>
-  </div>
-</footer>
-
-  <div id="toast" class="toast"></div>
-  <script>
-function showToast(msg){
-  const t = document.getElementById('toast');
-  if(!t) return;
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(()=>t.classList.remove('show'),2600);
-}
-
-async function shareCircaFrax(){
-  // URL propre de la page actuelle, sans index.html à la fin
-  const url = window.location.href.replace(/index\.html$/, '');
-  const shareData = {
-    title: document.title,
-    text: document.querySelector('meta[property="og:description"]')?.content || "Outils libres, gratuits, hors ligne, made in France. Sans installateur, sans compte.",
-    url: url
-  };
-
-  if(navigator.share){
-    try{
-      await navigator.share(shareData);
-      showToast("Partagé !");
-      return;
-    }catch(e){
-      if(e && e.name === "AbortError") return;
+        dot.classList.toggle('active', j === index);
+        if(j === index){
+          dot.setAttribute('aria-current', 'true');
+        }else{
+          dot.removeAttribute('aria-current');
+        }
+      });
     }
-  }
-  try{
-    await navigator.clipboard.writeText(url);
-    showToast("Lien copié dans le presse-papier !");
-  }catch{
-    showToast(url);
-  }
-}
+
+    function next(){ show(index + 1); }
+    function prev(){ show(index - 1); }
+
+    function start(){
+      if(reducedMotion || timer) return;
+      timer = setInterval(next, delay);
+    }
+    function stop(){
+      clearInterval(timer);
+      timer = null;
+    }
+    function restart(){
+      stop();
+      start();
+    }
+
+    prevBtn.addEventListener('click', function(){
+      prev();
+      restart();
+    });
+    nextBtn.addEventListener('click', function(){
+      next();
+      restart();
+    });
+
+    carousel.addEventListener('mouseenter', stop);
+    carousel.addEventListener('mouseleave', start);
+    carousel.addEventListener('focusin', stop);
+    carousel.addEventListener('focusout', start);
+    carousel.addEventListener('touchstart', stop, {passive:true});
+    carousel.addEventListener('touchend', start, {passive:true});
+
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden){ stop(); }else{ start(); }
+    });
+
+    show(0);
+    start();
+  })();
   </script>
 </body>
 </html>
