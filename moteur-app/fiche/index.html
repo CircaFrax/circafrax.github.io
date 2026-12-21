@@ -71,7 +71,7 @@
       font-size:14px;padding:12px 20px;border-radius:999px;display:inline-block;
     }
     .bouton:hover{background:#16224a}
-    .lien-json{color:#334155;font-size:12.5px}
+    .lien-{color:#334155;font-size:12.5px}
     section{margin-top:30px;padding-top:22px;border-top:1px solid var(--border)}
     h2{
       font-size:11px;letter-spacing:.12em;text-transform:uppercase;
@@ -95,6 +95,8 @@
       padding:22px 0;margin-top:36px;border-top:1px solid var(--border);
       font-size:11.5px;color:var(--muted);text-align:center;
     }
+    .source{margin-top:26px;font-size:11.5px;color:var(--muted);text-align:center}
+    .source a{color:#334155}
     .mini-footer a{color:var(--navy);font-weight:600}
     @media(max-width:640px){
       .card{padding:22px}
@@ -122,7 +124,6 @@
 
         <div class="actions">
           <a id="ouvrir" class="bouton" href="#" target="_blank" rel="noopener noreferrer">Ouvrir le site officiel</a>
-          <a id="json" class="lien-json" href="#" target="_blank" rel="noopener">Voir les données JSON</a>
         </div>
 
         <section>
@@ -145,6 +146,7 @@
           <h2>Tags</h2>
           <div id="tags"></div>
         </section>
+        <p class="source">Données source de cette fiche : <a id="json" href="#" target="_blank" rel="noopener">JSON</a></p>
       </div>
     </article>
   </main>
